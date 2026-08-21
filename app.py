@@ -26,6 +26,12 @@ def vote(name):
 def results():
     return jsonify(votes)
 
+
+@app.route("/reset")
+def reset_votes():
+    votes.clear()
+    return jsonify({"message": "All vote counts have been reset."}), 200
+
 passwords = {}
 
 @app.route("/add", methods=["POST"])
