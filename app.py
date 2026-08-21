@@ -64,6 +64,18 @@ def get_password(username):
         "username": username,
         "password": passwords[username]
     }), 200
+@app.route("/delete/<username>", methods=["DELETE"])
+def delete_password(username):
+    if username not in passwords:
+        return jsonify({
+            "error": f"Username '{username}' was not found."
+        }), 404
+
+    del passwords[username]
+    return jsonify({
+        "message": f"Password record for '{username}' was deleted."
+    }), 200
+
 if __name__ == '__main__':
     app.run(debug=True)
 
